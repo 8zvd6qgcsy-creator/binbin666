@@ -1,0 +1,18 @@
+{
+  "name": "codex-lean",
+  "version": "0.1.0",
+  "description": "Reduce redundant context and summarize local logs while preserving required verification.",
+  "author": {
+    "name": "binbin666 contributors"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Lean",
+    "shortDescription": "减少重复读取与冗长日志，保留必要验证。",
+    "longDescription": "精简编程工作流与本地日志摘要。保留完整日志和必要测试，不更改模型设置，不承诺固定额度节省。",
+    "developerName": "binbin666 contributors",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "使用 $lean-work 完成当前编程任务，减少冗余上下文并保留必要验证。"
+  }
+}
