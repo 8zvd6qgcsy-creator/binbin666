@@ -1,6 +1,6 @@
 {
   "name": "codex-lean",
-  "version": "0.1.0",
+  "version": "0.1.0+codex.20260916001427",
   "description": "Reduce redundant context and summarize local logs while preserving required verification.",
   "author": {
     "name": "binbin666 contributors"
@@ -8,11 +8,11 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Codex Lean",
-    "shortDescription": "减少重复读取与冗长日志，保留必要验证。",
-    "longDescription": "精简编程工作流与本地日志摘要。保留完整日志和必要测试，不更改模型设置，不承诺固定额度节省。",
+    "shortDescription": "\u51cf\u5c11\u91cd\u590d\u8bfb\u53d6\u4e0e\u5197\u957f\u65e5\u5fd7\uff0c\u4fdd\u7559\u5fc5\u8981\u9a8c\u8bc1\u3002",
+    "longDescription": "\u7cbe\u7b80\u7f16\u7a0b\u5de5\u4f5c\u6d41\u4e0e\u672c\u5730\u65e5\u5fd7\u6458\u8981\u3002\u4fdd\u7559\u5b8c\u6574\u65e5\u5fd7\u548c\u5fc5\u8981\u6d4b\u8bd5\uff0c\u4e0d\u66f4\u6539\u6a21\u578b\u8bbe\u7f6e\uff0c\u4e0d\u627f\u8bfa\u56fa\u5b9a\u989d\u5ea6\u8282\u7701\u3002",
     "developerName": "binbin666 contributors",
     "category": "Productivity",
     "capabilities": [],
-    "defaultPrompt": "使用 $lean-work 完成当前编程任务，减少冗余上下文并保留必要验证。"
+    "defaultPrompt": "\u4f7f\u7528 $lean-work \u5b8c\u6210\u5f53\u524d\u7f16\u7a0b\u4efb\u52a1\uff0c\u51cf\u5c11\u5197\u4f59\u4e0a\u4e0b\u6587\u5e76\u4fdd\u7559\u5fc5\u8981\u9a8c\u8bc1\u3002"
   }
 }
