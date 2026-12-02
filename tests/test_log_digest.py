@@ -63,6 +63,38 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(process.returncode, 2)
         self.assertIn(b"log-digest:", process.stderr)
 
+    def test_osc_sequences_and_ascii_control_chars_stripped(self):
+        data = b"\x1b]8;;https://example.com\x07ERROR link\x1b]8;;\x07\x07\x7f\n"
+        result = self.run_digest(data)
+        self.assertNotIn("\x1b", result)
+        self.assertNotIn("https://example.com", result)
+        self.assertIn("1: ERROR link", result)
+
+    def test_high_signal_errors_not_crowded_out_by_warnings(self):
+        lines = ["WARNING: minor deprecation"] * 100
+        lines.extend(f"routine {i}" for i in range(100))
+        lines[150] = "ERROR: critical failure"
+        result = self.run_digest("\n".join(lines).encode(), max_lines=20)
+        self.assertIn("151: ERROR: critical failure", result)
+
+    def test_tail_overlap_does_not_waste_middle_budget(self):
+        lines = [f"routine {i}" for i in range(15)]
+        lines[4] = "WARNING: early warning"
+        lines[10] = "ERROR: middle hit 1"
+        lines[11] = "ERROR: middle hit 2"
+        lines[12] = "ERROR: tail hit 1"
+        lines[13] = "ERROR: tail hit 2"
+        lines[14] = "ERROR: tail hit 3"
+        result = self.run_digest("\n".join(lines).encode(), max_lines=12)
+        self.assertIn("5: WARNING: early warning", result)
+        self.assertIn("11: ERROR: middle hit 1", result)
+        self.assertIn("SHOWN: 12 lines; OMITTED: 3 lines", result)
+
+    def test_directory_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                module.digest(directory)
+
 
 if __name__ == "__main__":
     unittest.main()
