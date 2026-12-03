@@ -1,5 +1,10 @@
 # Codex Lean
 
+<p>
+  <a href="https://github.com/8zvd6qgcsy-creator/binbin666/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/8zvd6qgcsy-creator/binbin666/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB">
+</p>
+
 减少 Codex 编程任务中的重复读取和大段工具输出。包含一个简短技能和一个纯 Python 本地日志摘要工具，无网络服务、API Key 或第三方 Python 依赖。
 
 ## 能做什么
@@ -38,8 +43,24 @@ python3 -m unittest discover -s tests -v
 
 工具按顺序选择首部、有限的关键词附近行和尾部。关键词并不覆盖所有诊断；遗漏或截断时必须回读原文件。输出包括 SHA-256、输入字节数、展示行数和省略位置。不改写原文件，不上传日志，不自动脱敏。处理内存与最长单行长度有关；极端长单行仍可能消耗较多内存。
 
+## 目录结构
+
+```text
+.
+├── .codex-plugin/plugin.json                 # Codex 插件清单
+├── skills/lean-work/
+│   ├── SKILL.md                              # 技能说明
+│   └── scripts/log_digest.py                 # 本地日志摘要工具
+├── tests/
+│   ├── test_log_digest.py                    # 日志摘要核心单元测试
+│   └── test_manifest.py                      # 插件清单与 CLI 集成测试
+├── .github/workflows/ci.yml                  # GitHub Actions 多版本 CI
+├── CHANGELOG.md
+└── README.md
+```
+
 ## 验证与评估
 
-测试覆盖中部错误、错误上下文、尾部退出信息、大量错误的输出上限、空文件、Unicode/非法字节、超长行、源文件完整性与读取失败。
+测试覆盖中部错误、错误上下文、尾部退出信息、大量错误的输出上限、空文件、Unicode/非法字节、超长行、源文件完整性、读取失败、插件清单完整性与 CLI 参数行为。每次 Push 和 PR 都会在 Python 3.9–3.12 上自动运行全量测试。
 
 真实收益应在同一模型、同一设置、相同仓库初始状态和相同验收标准下，对比多次任务的实际用量、耗时与结果。不要以单个合成日志的压缩率宣称整体节省。
