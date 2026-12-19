@@ -63,3 +63,41 @@ python3 skills/lean-work/scripts/log_digest.py /absolute/path/to/test.log --max-
 ## License
 
 MIT，见 [LICENSE](LICENSE)。
+
+
+---
+
+## 项目简介
+
+Codex Lean 解决的是 AI 编程任务里一个很实际的问题：agent 反复读取同一批文件、把整段构建日志塞进上下文，既浪费 token 又拖慢任务。本项目由两部分组成——一个简短的 Codex 技能（lean-work），约束 agent 缩小搜索与读取范围、复用仍有效的证据；和一个纯 Python 本地日志摘要工具（log_digest.py），把完整日志留在本地，只把带行号、错误附近内容、首尾与省略标记的摘要交给上下文。同时明确不牺牲验证：用户选择的模型、推理设置、任务范围与必要测试都保留。
+
+## 功能特点
+
+- **缩小读取范围**：先搜索定位、按需补全上下文，而不是整文件反复读。
+- **复用有效证据**：文件或环境没变化时不重复检查，变化后再重新验证。
+- **日志摘要**：完整日志留本地，上下文只接收带行号与错误上下文的摘要（`--max-lines` / `--width` 可调）。
+- **保留必要验证**：省的是重复与冗长，不省测试与任务范围。
+- **零依赖**：无网络服务、无 API Key、无第三方 Python 依赖，Python 3.9+ 即可运行日志工具。
+
+## 技术栈
+
+- Codex 技能机制（`skills/lean-work/SKILL.md`）+ 插件清单（`.codex-plugin/plugin.json`）
+- Python 3.9+ 标准库（`skills/lean-work/scripts/log_digest.py` 日志摘要工具）
+- `tests/` 下用 `unittest` 做测试：`python3 -m unittest discover -s tests -v`
+
+## 目录结构
+
+```text
+binbin666/
+├── .codex-plugin/
+│   └── plugin.json          # Codex 插件入口
+├── skills/
+│   └── lean-work/
+│       ├── SKILL.md         # lean-work 技能定义
+│       └── scripts/
+│           └── log_digest.py  # 本地日志摘要工具
+├── tests/                   # unittest 测试
+├── CHANGELOG.md             # 更新日志
+├── LICENSE
+└── README.md                # 本说明
+```
