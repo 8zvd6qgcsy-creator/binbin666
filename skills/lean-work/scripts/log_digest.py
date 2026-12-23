@@ -21,6 +21,14 @@ def _sanitize_line(raw):
     return "".join(c if c.isprintable() or c == "\t" else "" for c in line)
 
 
+def _clip_line(line, width):
+    if len(line) <= width:
+        return line
+    marker = " … [line clipped; inspect source]"
+    visible_width = max(1, width - len(marker))
+    return line[:visible_width] + marker
+
+
 def _add_candidate(bucket, number, text, first, limit):
     if number not in first and number not in bucket and len(bucket) < limit:
         bucket[number] = text
@@ -54,8 +62,7 @@ def digest(path, max_lines=60, width=240):
             is_high = bool(HIGH_SIGNAL.search(line))
             hit = is_high or bool(SIGNAL.search(line))
             hits += int(hit)
-            if len(line) > width:
-                line = line[:width] + " … [line clipped; inspect source]"
+            line = _clip_line(line, width)
             entry = (count, line)
             if count <= edge:
                 first[count] = line
@@ -65,12 +72,14 @@ def digest(path, max_lines=60, width=240):
                 for number, text in previous:
                     _add_candidate(target, number, text, first, pool_limit)
                 following = 2
-                following_high = is_high
+                following_high = following_high or is_high
             if hit or following:
                 target = high_selected if (is_high or (not hit and following_high)) else other_selected
                 _add_candidate(target, count, line, first, pool_limit)
                 if not hit:
                     following -= 1
+                    if following == 0:
+                        following_high = False
             previous.append(entry)
         after = os.fstat(stream.fileno())
 

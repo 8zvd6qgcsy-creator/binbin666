@@ -95,6 +95,21 @@ class DigestTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 module.digest(directory)
 
+    def test_warning_after_high_error_preserves_error_priority(self):
+        lines = ["routine"] * 20
+        lines[5] = "ERROR: critical failure"
+        lines[6] = "WARNING: context warning"
+        lines[7] = "routine after warning"
+        result = self.run_digest("\n".join(lines).encode(), max_lines=12)
+        self.assertIn("6: ERROR: critical failure", result)
+        self.assertIn("7: WARNING: context warning", result)
+
+    def test_clipped_line_never_exceeds_width(self):
+        result = self.run_digest(("x" * 1000).encode(), width=40)
+        line = next(line for line in result.splitlines() if line.startswith("1: "))
+        self.assertLessEqual(len(line.split(": ", 1)[1]), 40)
+        self.assertIn("line clipped", line)
+
 
 if __name__ == "__main__":
     unittest.main()
